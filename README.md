@@ -15,15 +15,32 @@
 
 ## 集成
 
-依赖 LibXR 的 `app_framework.hpp`、`cycle_value.hpp`、`libxr_def.hpp`，使用 C++17 或更新标准。
-将仓库放在工程的 `Modules/SMC/`，由 LibXR 的模块 CMake 扫描加载。
+依赖 LibXR 的 `cycle_value.hpp`、`libxr_def.hpp`，使用 C++20。
+本地版本已适配 XRobot 1.0.1 / LibXR 2 的普通 C++ 模块接口，
+不再依赖旧版 `app_framework.hpp` 或硬件容器。
+
+BSP 在 `Modules/smc-index.yaml` 注册仓库，在 `Modules/modules.yaml` 请求
+`QDU-Robomaster/SMC@<本地兼容提交>`，通过 `xrobot setup` 安装到
+`Modules/QDU-Robomaster/SMC/` 并生成构建集成。`SMC.hpp` 的
+`standalone: false` 表示源代码库，不需要在机器人 YAML 中添加 SMC 实例。
 
 ```cpp
 #include "SMC.hpp"  // 汇总五个控制器；也可单独包含对应头文件
+
+// 参数由实际机构确定；零初始化只演示接口，不代表可用于电机控制的调参。
+EISMC::Param param{};
+EISMC controller(param);
 ```
 
-控制器统一使用 `(hw, app, param)` 构造；`SMC.hpp` 中的同名入口类供 xrobot 自动发现和生成使用。
-调用方分别创建所需的控制器实例，模块入口不持有控制状态。Gimbal 不是本仓库的一部分。
+五种控制器均使用 `explicit Controller(const Param& param)` 构造。
+调用方分别创建所需实例，积分状态由各控制器保存。
+现有 `Calculate`、`Reset`、限幅和死区逻辑保持上游实现。
+
+本地迁移基于上游 `d59fc49ad405c2db6324e092c0d8ffda6748edde`，保存在本地
+`codex/xrobot-1-smc` 分支，尚未推送。BSP 请求和锁文件固定到该兼容提交。
+迁移到其他机器前，需要先推送该分支或导入包含该提交的 Git bundle。
+当前 BSP 继续运行原有 `Gimbal`。上游 `Gimbal_SMC` 仍使用旧版硬件容器构造接口，
+将来启用时需先迁移该调用方，不能只切换头文件。
 
 ## 接口与参数
 

@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "app_framework.hpp"
 #include "cycle_value.hpp"
 #include "libxr_def.hpp"
 
@@ -37,7 +36,8 @@
  *   模式切换/失能时调 Reset() 清积分。target_vol 由调用方算好传入（遥控 =
  *   yaw×MAX_SPEED×因子，AI = yaw_dot），必传无默认值。
  */
-class STSMC : public LibXR::Application {
+class STSMC
+{
  public:
   typedef struct {
     float J;       /*转动惯量 kg·m²，复用 Gimbal 的 j_yaw_*/
@@ -49,11 +49,8 @@ class STSMC : public LibXR::Application {
     float pos_eps; /*位置死区 (rad)*/
   } Param;
 
-  STSMC(LibXR::HardwareContainer& hw, LibXR::ApplicationManager& app,
-        const Param& param)
-      : param_(param) {
-    UNUSED(hw);
-    UNUSED(app);
+  explicit STSMC(const Param& param) : param_(param)
+  {
   }
 
   /** @brief 清超螺旋积分状态（模式切换/失能时调用） */
@@ -98,7 +95,7 @@ class STSMC : public LibXR::Application {
     return std::clamp(u, -param_.u_max, param_.u_max);
   }
 
-  void OnMonitor() override {}
+  void OnMonitor() {}
 
  private:
   /**

@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "app_framework.hpp"
 #include "cycle_value.hpp"
 #include "libxr_def.hpp"
 
@@ -38,7 +37,8 @@
  *      2.在AI模式下，这个值一般是连续的，可以使用，如果目标角度是三角函数，应该可以直接求导
  */
 
-class VGESMC : public LibXR::Application {
+class VGESMC
+{
  public:
   typedef struct {
     float J; /*转动惯量 kg·m²，复用 Gimbal 的 j_yaw_*/
@@ -57,14 +57,8 @@ class VGESMC : public LibXR::Application {
 
   } Param;
 
-  VGESMC(LibXR::HardwareContainer& hw, LibXR::ApplicationManager& app,
-
-         const Param& param)
-
-      : param_(param) {
-    UNUSED(hw);
-
-    UNUSED(app);
+  explicit VGESMC(const Param& param) : param_(param)
+  {
   }
 
   /**
@@ -107,7 +101,7 @@ class VGESMC : public LibXR::Application {
     return std::clamp(u, -param_.u_max, param_.u_max);
   }
 
-  void OnMonitor() override {}
+  void OnMonitor() {}
 
  private:
   /**

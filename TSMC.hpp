@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "app_framework.hpp"
 #include "cycle_value.hpp"
 #include "libxr_def.hpp"
 
@@ -45,7 +44,8 @@
  *   - |e|=e_lin 处是硬切换，u 有一次小跳变；e_lin 取小时跳变可忽略，
  *     若实测在切换点抖，再改成平滑过渡。
  */
-class TSMC : public LibXR::Application {
+class TSMC
+{
  public:
   typedef struct {
     float J;       /*转动惯量 kg·m²，复用 Gimbal 的 j_yaw_*/
@@ -60,11 +60,8 @@ class TSMC : public LibXR::Application {
     float e_lin;   /*线性切换阈值 (rad)*/
   } Param;
 
-  TSMC(LibXR::HardwareContainer& hw, LibXR::ApplicationManager& app,
-       const Param& param)
-      : param_(param) {
-    UNUSED(hw);
-    UNUSED(app);
+  explicit TSMC(const Param& param) : param_(param)
+  {
   }
 
   /**
@@ -118,7 +115,7 @@ class TSMC : public LibXR::Application {
     return std::clamp(u, -param_.u_max, param_.u_max);
   }
 
-  void OnMonitor() override {}
+  void OnMonitor() {}
 
  private:
   /**

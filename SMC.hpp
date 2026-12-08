@@ -2,10 +2,9 @@
 
 // clang-format off
 /* === MODULE MANIFEST V2 ===
-module_description: 滑模控制器集合，提供 ESMC、EISMC、TSMC、STSMC 和 VGESMC
-constructor_args: []
-template_args: []
-required_hardware: []
+module_description: 滑模控制器集合，提供 ESMC、EISMC、TSMC、STSMC 和 VGESMC / Sliding-mode controller library with ESMC, EISMC, TSMC, STSMC and VGESMC
+standalone: false
+
 depends: []
 === END MANIFEST === */
 // clang-format on
@@ -15,20 +14,3 @@ depends: []
 #include "STSMC.hpp"
 #include "TSMC.hpp"
 #include "VGESMC.hpp"
-#include "app_framework.hpp"
-#include "libxr_def.hpp"
-
-/**
- * @brief xrobot 模块入口，汇总五种滑模控制器
- *
- * 控制器由调用方分别构造，入口不持有控制器实例或控制状态。
- */
-class SMC : public LibXR::Application {
- public:
-  SMC(LibXR::HardwareContainer& hw, LibXR::ApplicationManager& app) {
-    UNUSED(hw);
-    UNUSED(app);
-  }
-
-  void OnMonitor() override {}
-};

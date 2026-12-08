@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "app_framework.hpp"
 #include "cycle_value.hpp"
 #include "libxr_def.hpp"
 
@@ -11,7 +10,8 @@
  * @brief Yaw 轴滑模控制器（指数趋近律）
  */
 
-class ESMC : public LibXR::Application {
+class ESMC
+{
  public:
   typedef struct {
     float J; /*转动惯量 kg·m²，复用 Gimbal 的 j_yaw_*/
@@ -28,14 +28,8 @@ class ESMC : public LibXR::Application {
 
   } Param;
 
-  ESMC(LibXR::HardwareContainer& hw, LibXR::ApplicationManager& app,
-
-       const Param& param)
-
-      : param_(param) {
-    UNUSED(hw);
-
-    UNUSED(app);
+  explicit ESMC(const Param& param) : param_(param)
+  {
   }
 
   /**
@@ -76,7 +70,7 @@ class ESMC : public LibXR::Application {
     return u;
   }
 
-  void OnMonitor() override {}
+  void OnMonitor() {}
 
  private:
   /**

@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "app_framework.hpp"
 #include "cycle_value.hpp"
 #include "libxr_def.hpp"
 
@@ -23,7 +22,8 @@
  * 控制律已包含 J * target_ddot 前馈，重力补偿由 Gimbal 叠加。
  */
 
-class EISMC : public LibXR::Application {
+class EISMC
+{
  public:
   typedef struct {
     float J; /*转动惯量 kg·m²*/
@@ -46,14 +46,8 @@ class EISMC : public LibXR::Application {
 
   } Param;
 
-  EISMC(LibXR::HardwareContainer& hw, LibXR::ApplicationManager& app,
-
-        const Param& param)
-
-      : param_(param) {
-    UNUSED(hw);
-
-    UNUSED(app);
+  explicit EISMC(const Param& param) : param_(param)
+  {
   }
 
   /**
@@ -109,7 +103,7 @@ class EISMC : public LibXR::Application {
 
   float LastOutput() const { return last_output_; }
 
-  void OnMonitor() override {}
+  void OnMonitor() {}
 
  private:
   float CalculateError(float e, float vol, float target_vol, float target_ddot,
